@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ananta Machinery - Eco-Friendly Waste Recycling Solutions</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Animate.css for pop effects -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <!-- AOS - Animate On Scroll Library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    :root {
+      --primary-color: #1a8080;
+      --secondary-color: #0d6efd;
+      --accent-color: #ffc107;
+      --light-bg: #f8f9fa;
+      --dark-text: #2c3e50;
+      --light-text: #ffffff;
+      --gradient1: linear-gradient(135deg, #1a8080 0%, #0d6efd 100%);
+      --gradient2: linear-gradient(135deg, #ffc107 0%, #ff9500 100%);
+    }
+
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--dark-text);
+    }
+
+    body {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8f4f8 100%);
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%23f8f9fa" width="100" height="100"/><circle cx="20" cy="20" r="2" fill="%231a8080" opacity="0.1"/><circle cx="80" cy="80" r="3" fill="%230d6efd" opacity="0.08"/><path d="M0 50 Q 25 40 50 50 T 100 50" stroke="%231a8080" stroke-width="0.5" fill="none" opacity="0.05"/></svg>');
+      background-size: cover;
+      background-attachment: fixed;
+      color: var(--dark-text);
+      min-height: 100vh;
+    }
+
+    /* Navigation Styling */
+    .navbar {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      background: linear-gradient(135deg, var(--primary-color) 0%, #15696f 100%) !important;
+      padding: 15px 30px !important;
+      box-shadow: 0 4px 15px rgba(26, 128, 128, 0.2) !important;
+      /* position: sticky !important; */
+      top: 0 !important;
+      z-index: 1000 !important;
+    }
+
+    .navbar-brand img {
+      height: 80px;
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand img:hover {
+      transform: scale(1.05);
+    }
+
+    .navbar-nav {
+      display: flex !important;
+      gap: 30px !important;
+    }
+
+    .nav-link {
+      color: white !important;
+      text-decoration: none !important;
+      font-size: 1rem !important;
+      font-weight: 500 !important;
+      transition: all 0.3s ease !important;
+      position: relative !important;
+      padding: 0 !important;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-color);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-color) !important;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Navigation Enhancements */
+    .navbar {
+      background: linear-gradient(135deg, #1a8080 0%, #0d6efd 50%, #15696f 100%) !important;
+      box-shadow: 0 8px 32px rgba(26, 128, 128, 0.25);
+      padding: 1rem 2rem;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-brand {
+      font-size: 1.8rem !important;
+      font-weight: 700;
+      background: var(--gradient2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.5px;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .navbar .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 10px;
+      position: relative;
+      transition: all 0.3s ease;
+      padding: 8px 15px !important;
+      border-radius: 6px;
+    }
+
+    .navbar .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--accent-color);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .navbar .nav-link:hover {
+      background: rgba(255, 193, 7, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .navbar .nav-link:hover::after {
+      width: 80%;
+    }
+
+    .navbar .nav-link.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--accent-color) !important;
+    }
+
+    /* Hero Section Enhancements */
+    .hero-section {
+      background: linear-gradient(rgba(26, 128, 128, 0.65), rgba(13, 111, 111, 0.65)), 
+                  url('https://images.unsplash.com/photo-1559027615-cd2628902d4a?w=1600&h=900&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+      height: 65vh;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(255, 193, 7, 0.1) 0%, transparent 50%);
+      z-index: 0;
+    }
+
+    .hero-content {
+      z-index: 2;
+      max-width: 700px;
+      animation: fadeInUp 1s ease-out;
+      text-align: center;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+      letter-spacing: -1px;
+      line-height: 1.2;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-content .lead {
+        font-size: 1.2rem;
+      }
+
+      .hero-btn {
+        padding: 12px 30px !important;
+        font-size: 1rem;
+      }
+
+      .hero-section {
+        height: auto;
+        min-height: 50vh;
+        padding: 40px 20px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero-content .lead {
+        font-size: 1rem;
+      }
+
+      .hero-content p {
+        font-size: 0.95rem;
+      }
+
+      .hero-btn {
+        padding: 10px 25px !important;
+        font-size: 0.9rem;
+      }
+
+      .hero-section {
+        height: auto;
+        min-height: 40vh;
+        padding: 30px 15px;
+      }
+    }
+
+    .hero-content .lead {
+      font-size: 1.5rem;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 15px;
+      font-weight: 600;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 30px;
+    }
+
+    .hero-btn {
+      background: var(--gradient2);
+      color: #000 !important;
+      padding: 14px 40px !important;
+      border-radius: 50px !important;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      transition: left 0.3s ease;
+      z-index: -1;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(255, 193, 7, 0.4);
+    }
+
+    .hero-btn:hover::before {
+      left: 100%;
+    }
+
+    /* Featured Section */
+    .featured-heading {
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+      padding: 30px 20px;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .featured-heading h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      background: var(--gradient1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .featured-heading p {
+      font-size: 1.2rem;
+      color: #666;
+      margin: 0;
+    }
+
+    .featured-heading::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 5px;
+      background: var(--gradient2);
+      border-radius: 3px;
+      box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+    }
+
+    /* Product Cards */
+    .card {
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(26, 128, 128, 0.12);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      height: 100%;
+      background: white;
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--gradient2);
+      z-index: 10;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(26, 128, 128, 0.25);
+    }
+
+    .card img {
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card-body {
+      padding: 25px;
+      background: white;
+    }
+
+    .card-title {
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+      transition: color 0.3s ease;
+    }
+
+    .card:hover .card-title {
+      color: var(--accent-color);
+    }
+
+    .card-text {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* Button Enhancements */
+    .btn {
+      border-radius: 50px;
+      font-weight: 600;
+      padding: 12px 32px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--gradient1);
+      border: none;
+      color: white;
+      box-shadow: 0 6px 20px rgba(26, 128, 128, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(26, 128, 128, 0.4);
+      color: white;
+    }
+
+    /* Back to Top Button */
+    #topBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--gradient2);
+      color: #000;
+      border: none;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      font-size: 24px;
+      font-weight: 800;
+      display: none;
+      z-index: 1001;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 193, 7, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    #topBtn:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 12px 35px rgba(255, 193, 7, 0.5);
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #1a8080 0%, #0d6efd 50%, #0d5f5f 100%);
+      color: white;
+      padding: 60px 0 20px;
+      margin-top: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(255, 193, 7, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-section h4 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-section h4::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--accent-color);
+      border-radius: 2px;
+    }
+
+    .footer-section p, .footer-section li {
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section a {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .footer-section a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 25px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.8);
+      position: relative;
+      z-index: 1;
+      font-size: 0.95rem;
+    }
+
+    /* Animations for cards */
+    .animate__animated {
+      animation-duration: 1.2s;
+    }
+
+    .zoom-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .zoom-card.clicked {
+      transform: scale(1.1);
+      z-index: 2;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Professional Slide Animations */
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-80px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(80px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.7;
+      }
+    }
+
+    /* Section Slide Animation */
+    .featured-heading {
+      animation: slideInUp 0.8s ease-out;
+    }
+
+    .row {
+      animation: fadeInScale 1s ease-out 0.3s both;
+    }
+
+    .col {
+      animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .col:nth-child(1) { animation-delay: 0.1s; }
+    .col:nth-child(2) { animation-delay: 0.2s; }
+    .col:nth-child(3) { animation-delay: 0.3s; }
+    .col:nth-child(4) { animation-delay: 0.4s; }
+
+    /* Products Container Background */
+    .products-container {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="%231a8080" stroke-width="0.5" opacity="0.08"/><circle cx="30" cy="30" r="1.5" fill="%230d6efd" opacity="0.06"/></pattern></defs><rect width="60" height="60" fill="url(%23grid)"/></svg>');
+      background-size: 60px 60px;
+      background-repeat: repeat;
+      margin: 40px auto !important;
+    }
+
+    /* Card Slide Animation */
+    .card {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+      z-index: 1;
+    }
+
+    .card:hover::before {
+      left: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-20px);
+      box-shadow: 0 20px 40px rgba(26, 128, 128, 0.2);
+    }
+
+    /* Smooth transitions on all interactive elements */
+    a, button, input, textarea, select {
+      transition: all 0.3s ease;
+    }
+
+    .hero-btn {
+      animation: slideInUp 1.2s ease-out 0.5s both;
+    }
+
+    .btn-primary {
+      animation: fadeInScale 0.8s ease-out 0.6s both;
+    }
+
+    /* Stagger animation for footer links */
+    .footer-section {
+      animation: slideInUp 0.8s ease-out;
+    }
+
+    .footer-section:nth-child(1) { animation-delay: 0.1s; }
+    .footer-section:nth-child(2) { animation-delay: 0.2s; }
+    .footer-section:nth-child(3) { animation-delay: 0.3s; }
+    .footer-section:nth-child(4) { animation-delay: 0.4s; }
+
+    .footer-section a {
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .footer-section a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-color);
+      transition: width 0.3s ease;
+    }
+
+    .footer-section a:hover::after {
+      width: 100%;
+    }
+
+    /* Why Choose Us Cards */
+    .why-card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(26, 128, 128, 0.1);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      height: 100%;
+      border-top: 4px solid var(--accent-color);
+    }
+
+    .why-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 15px 40px rgba(26, 128, 128, 0.2);
+    }
+
+    .why-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .why-card h5 {
+      color: var(--primary-color);
+      font-weight: 700;
+      margin: 15px 0;
+    }
+
+    .why-card p {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Statistics Section */
+    .stats-section {
+      background: linear-gradient(135deg, #1a8080 0%, #0d6efd 100%);
+      padding: 60px 0;
+      margin: 20px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(255, 193, 7, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 40px 20px;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-box:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--accent-color);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-text {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: white;
+      margin: 10px 0;
+    }
+
+    .stat-subtext {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(26, 128, 128, 0.1);
+      transition: all 0.4s ease;
+      border-left: 5px solid var(--accent-color);
+      height: 100%;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(26, 128, 128, 0.2);
+    }
+
+    .stars {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      letter-spacing: 3px;
+    }
+
+    .testimonial-text {
+      color: #666;
+      font-style: italic;
+      margin: 15px 0;
+      line-height: 1.8;
+    }
+
+    .testimonial-author {
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+    }
+
+    .testimonial-author strong {
+      color: var(--primary-color);
+      display: block;
+      margin-top: 10px;
+    }
+
+    .testimonial-author span {
+      color: #999;
+      font-size: 0.9rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, #1a8080 0%, #0d6efd 100%);
+      padding: 60px 20px;
+      margin: 20px 0 0 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 193, 7, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .cta-section .container {
+      position: relative;
+      z-index: 1;
+    }
+
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg" style="background: linear-gradient(135deg, var(--primary-color) 0%, #15696f 100%); padding: 0.8rem 2rem;">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html" style="display: flex; align-items: center; gap: 12px;">
+      <img src="home/pics/Anantamachinerylogo.JPG" alt="Ananta Machinery Logo" style="height: 80px; width: auto; border-radius: 8px;">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation" style="border-color: white;">
+      <span class="navbar-toggler-icon" style="background-image: url('data:image/svg+xml;charset=utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Cpath stroke=%22white%22 stroke-linecap=%22round%22 stroke-miterlimit=%2210%22 stroke-width=%222%22 d=%22M4 7h22M4 15h22M4 23h22%22/%3E%3C/svg%3E');"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto gap-3">
+        <li class="nav-item"><a class="nav-link active" href="index.html" style="color: white !important; font-weight: 500;">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="aboutus.html" style="color: white !important; font-weight: 500;">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html" style="color: white !important; font-weight: 500;">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="clients.html" style="color: white !important; font-weight: 500;">Clients</a></li>
+        <li class="nav-item"><a class="nav-link" href="form.html" style="color: white !important; font-weight: 500;">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="hero-section">
+  <div class="hero-content animate__animated animate__fadeInDown">
+    <h1>Welcome to Ananta Machinery</h1>
+    <p style="font-size: 1.3rem; color: rgba(255, 255, 255, 0.95); margin-bottom: 15px; font-weight: 600; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);">Engineered for Excellence</p>
+    <p class="lead">Your one-stop solution for eco-friendly waste recycling</p>
+    <p style="font-size: 1.1rem; margin-bottom: 30px;">One Step Towards Waste To Wealth</p>
+    <a href="products.html" class="hero-btn">Explore Products →</a>
+  </div>
+</div>
+
+<div class="container mt-5 mb-5 products-container">
+  <div class="featured-heading">
+    <h2>Featured Products</h2>
+    <p style="color: #666; font-size: 1.1rem;">Innovative Solutions for Sustainable Waste Management</p>
+  </div>
+  
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+    <div class="col">
+      <div class="card h-100 animate__animated animate__zoomIn">
+        <img src="home/pics/compostMachine.jpg" class="card-img-top" alt="Compost Machine" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">🌿 Compost Machine</h5>
+          <p class="card-text">A state-of-the-art composting machine designed for efficient, odor-free, and sustainable organic waste management with minimal maintenance and durable construction.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 animate__animated animate__zoomIn">
+        <img src="home/pics/sanitary_napkin.jpg" class="card-img-top" alt="Sanitary Napkin Machine" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">♀️ Sanitary Napkin Machine</h5>
+          <p class="card-text">An environment-friendly sanitary napkin incinerator designed for safe, efficient, and compact disposal in schools and offices.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 animate__animated animate__zoomIn">
+        <img src="home/pics/waste_paper.jpg" class="card-img-top" alt="Paper Bag" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">📦Waste Paper Recycled Machine</h5>
+          <p class="card-text">Recycling of paper is the process by which waste paper is turned into new waste paper products.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 animate__animated animate__zoomIn">
+        <img src="home/pics/woodchipper.jpeg" class="card-img-top" alt="Wood Chipper" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">🪵 Wood Chipper Machine</h5>
+          <p class="card-text">A high-efficiency wood chipper machine designed to safely reduce wood into reusable chips with a portable, wheel-mounted design.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-5">
+    <a href="products.html" class="btn btn-primary">View All Products →</a>
+  </div>
+</div>
+
+<!-- Why Choose Us Section -->
+<div class="container mt-5 mb-5">
+  <div class="featured-heading">
+    <h2>Why Choose Ananta Machinery?</h2>
+    <p style="color: #666; font-size: 1.1rem;">Industry-Leading Solutions for Sustainable Future</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+      <div class="why-card">
+        <div class="why-icon">♻️</div>
+        <h5>Eco-Friendly</h5>
+        <p>100% environment-friendly waste management solutions that reduce carbon footprint and promote sustainability.</p>
+      </div>
+    </div>
+    <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+      <div class="why-card">
+        <div class="why-icon">⚙️</div>
+        <h5>Advanced Technology</h5>
+        <p>State-of-the-art machinery equipped with latest automation for maximum efficiency and minimal waste.</p>
+      </div>
+    </div>
+    <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+      <div class="why-card">
+        <div class="why-icon">🏆</div>
+        <h5>Trusted Quality</h5>
+        <p>Certified and tested products meeting international standards with proven reliability and performance.</p>
+      </div>
+    </div>
+    <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h5>Expert Support</h5>
+        <p>Dedicated customer support team providing 24/7 assistance, maintenance, and technical guidance.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="stats-section">
+  <div class="container">
+    <h2 class="text-center mb-5" style="color: white; font-size: 2.5rem;">Our Impact</h2>
+    <div class="row g-4 text-center">
+      <div class="col-md-3" data-aos="flip-left" data-aos-delay="100">
+        <div class="stat-box">
+          <div class="stat-number">500+</div>
+          <div class="stat-text">Machines Installed</div>
+          <div class="stat-subtext">Across India & Asia</div>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="flip-left" data-aos-delay="200">
+        <div class="stat-box">
+          <div class="stat-number">10K+</div>
+          <div class="stat-text">Tons Processed</div>
+          <div class="stat-subtext">Monthly Waste Recycling</div>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="flip-left" data-aos-delay="300">
+        <div class="stat-box">
+          <div class="stat-number">50+</div>
+          <div class="stat-text">Expert Team</div>
+          <div class="stat-subtext">Professional Engineers</div>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="flip-left" data-aos-delay="400">
+        <div class="stat-box">
+          <div class="stat-number">15</div>
+          <div class="stat-text">Years</div>
+          <div class="stat-subtext">Industry Experience</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Testimonials Section -->
+<div class="container mt-5 mb-5">
+  <div class="featured-heading">
+    <h2>Customer Testimonials</h2>
+    <p style="color: #666; font-size: 1.1rem;">What Our Clients Say About Us</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"Ananta's composting machines have revolutionized our waste management. Highly reliable and efficient!"</p>
+        <div class="testimonial-author">
+          <strong>Rajesh Kumar</strong>
+          <span>- Municipal Corporation</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"Best investment for our organization. The ROI was achieved within 8 months. Excellent support team!"</p>
+        <div class="testimonial-author">
+          <strong>Priya Sharma</strong>
+          <span>- Industrial Waste Management</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"Outstanding quality and performance. Ananta Machinery is a game-changer for sustainable businesses."</p>
+        <div class="testimonial-author">
+          <strong>Amit Patel</strong>
+          <span>- Environmental Consultant</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section">
+  <div class="container text-center">
+    <h2 style="color: white; margin-bottom: 20px;">Ready to Transform Your Waste Management?</h2>
+    <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 30px;">Join thousands of businesses making a difference with Ananta Machinery</p>
+    <a href="form.html" class="btn" style="background: var(--gradient2); color: #000; font-weight: 700; padding: 15px 50px; font-size: 1.1rem; border: none;">Get In Touch →</a>
+  </div>
+</div>
+
+<button onclick="topFunction()" id="topBtn" title="Go to top">↑</button>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>🌱 Ananta Machinery</h4>
+        <p>Leading the way in sustainable waste management and eco-friendly recycling solutions since inception.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="form.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Products</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li><a href="products.html">Compost Machine</a></li>
+          <li><a href="products.html">Sanitary Napkin Machine</a></li>
+          <li><a href="products.html">Paper Recycling</a></li>
+          <li><a href="products.html">Wood Chipper</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p><i class="fas fa-phone"></i> +91 9999669976, +91 9711198312</p>
+        <p><i class="fas fa-envelope"></i> sales@anantamachinery.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> G-17, Ground floor, Vishwakarma Colony, New Delhi- 110044</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Ananta Machinery. All rights reserved. | One Step Towards Waste To Wealth</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  // Initialize AOS
+  AOS.init({
+    duration: 800,
+    easing: 'ease-in-out-cubic',
+    once: false,
+    mirror: true
+  });
+
+  const topBtn = document.getElementById("topBtn");
+  window.onscroll = function () {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+      topBtn.style.display = "block";
+    } else {
+      topBtn.style.display = "none";
+    }
+  };
+  function topFunction() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

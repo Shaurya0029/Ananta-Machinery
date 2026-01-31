@@ -1,0 +1,701 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+  --primary-color: #1a8080;
+  --secondary-color: #0d6efd;
+  --accent-color: #ffc107;
+  --light-bg: #f8f9fa;
+  --dark-text: #2c3e50;
+  --light-text: #ffffff;
+  --gradient1: linear-gradient(135deg, #1a8080 0%, #0d6efd 100%);
+  --gradient2: linear-gradient(135deg, #ffc107 0%, #ff9500 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--dark-text);
+}
+
+body {
+  background-color: var(--light-bg);
+  color: var(--dark-text);
+}
+
+/* Navigation */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #15696f 100%);
+  padding: 15px 30px;
+  box-shadow: 0 4px 15px rgba(26, 128, 128, 0.2);
+  z-index: 1000;
+}
+
+.nav-branding {
+  color: white;
+  font-size: 1.5rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.nav-branding img {
+  height: 50px;
+  border-radius: 8px;
+  margin-right: 10px;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 30px;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-items {
+  margin: 0;
+}
+
+.nav-list {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-list::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.nav-list:hover::after {
+  width: 100%;
+}
+
+.nav-list:hover {
+  color: var(--accent-color);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  cursor: pointer;
+}
+
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px auto;
+  transition: all 0.3s ease-in-out;
+  background-color: white;
+}
+
+.hamburger.active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.active .bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Hero Image Section */
+.pic {
+  position: relative;
+  overflow: hidden;
+}
+
+.pic img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.overlay-text {
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.overlay-text h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+  margin: 0;
+  background: rgba(26, 128, 128, 0.7);
+  padding: 20px 60px;
+  border-radius: 10px;
+}
+
+/* Products Container */
+.products {
+  max-width: 1400px;
+  margin: 50px auto;
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+/* Individual Product Cards */
+.product_1,
+.product_2,
+.product_3,
+.product_4,
+.product_5,
+.product_6 {
+  flex: 1;
+  min-width: 350px;
+  max-width: 500px;
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(26, 128, 128, 0.15);
+  transition: all 0.3s ease;
+}
+
+.product_1:hover,
+.product_2:hover,
+.product_3:hover,
+.product_4:hover,
+.product_5:hover,
+.product_6:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(26, 128, 128, 0.25);
+}
+
+/* Product Image */
+.product_1 img,
+.product_2 img,
+.product_3 img,
+.product_4 img,
+.product_5 img,
+.product_6 img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* Product Title */
+.product_1 h1,
+.product_2 h1,
+.product_3 h1,
+.product_4 h1,
+.product_5 h1,
+.product_6 h1 {
+  font-size: 1.8rem;
+  margin: 20px 0 15px;
+  color: var(--primary-color);
+}
+
+/* Product Text */
+.product_1 p,
+.product_2 p,
+.product_3 p,
+.product_4 p,
+.product_5 p,
+.product_6 p {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+/* Product Lists */
+.product_1 ul,
+.product_2 ul,
+.product_3 ul,
+.product_4 ul,
+.product_5 ul,
+.product_6 ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+
+.product_1 li,
+.product_2 li,
+.product_3 li,
+.product_4 li,
+.product_5 li,
+.product_6 li {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.8;
+  padding-left: 25px;
+  position: relative;
+}
+
+.product_1 li::before,
+.product_2 li::before,
+.product_3 li::before,
+.product_4 li::before,
+.product_5 li::before,
+.product_6 li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* Footer Section */
+.footer {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #0d5f5f 100%);
+  color: white;
+  padding: 50px 30px 30px;
+  margin-top: 50px;
+}
+
+.contact-info {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-info h2 {
+  color: var(--accent-color);
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.contact-info h3 {
+  color: white;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+
+.contact-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-info ul li {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.contact-info ul li i {
+  margin-right: 10px;
+  color: var(--accent-color);
+}
+
+/* WhatsApp Float */
+.watsapp_float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 999;
+}
+
+.watsapp_float img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(26, 128, 128, 0.3);
+  transition: all 0.3s ease;
+}
+
+.watsapp_float img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(26, 128, 128, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-menu {
+    position: absolute;
+    right: 0;
+    top: 70px;
+    flex-direction: column;
+    width: 50%;
+    background-color: var(--primary-color);
+    text-align: center;
+    transition: 0.3s;
+    display: none;
+    gap: 0;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-items {
+    margin: 15px 0;
+  }
+
+  .pic img {
+    height: 300px;
+  }
+
+  .overlay-text h1 {
+    font-size: 2rem;
+    padding: 15px 30px;
+  }
+
+  .products {
+    margin: 30px auto;
+    padding: 15px;
+    gap: 20px;
+  }
+
+  .product_1,
+  .product_2,
+  .product_3,
+  .product_4,
+  .product_5,
+  .product_6 {
+    flex: 100%;
+    max-width: 100%;
+    min-width: 100%;
+  }
+
+  .product_1 img,
+  .product_2 img,
+  .product_3 img,
+  .product_4 img,
+  .product_5 img,
+  .product_6 img {
+    height: 200px;
+  }
+
+  .product_1 h1,
+  .product_2 h1,
+  .product_3 h1,
+  .product_4 h1,
+  .product_5 h1,
+  .product_6 h1 {
+    font-size: 1.5rem;
+  }
+
+  .contact-info h2 {
+    font-size: 1.5rem;
+  }
+
+  .contact-info h3 {
+    font-size: 1.1rem;
+  }
+
+  .watsapp_float img {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* Container for all products */
+.products {
+  align-content: center;
+  padding: 20px;
+  margin: 50px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around; /* Add this to evenly distribute columns */
+}
+
+/* Individual product container */
+.product_1,
+.product_2 {
+  background-color: #ffd700;
+  width: 45%; /* Set the width of each product */
+  margin-bottom: 30px;
+  padding: 50px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  box-sizing: border-box; /* Add this to include padding and border in the width calculation */
+}
+
+/* Hover effect */
+.product_1:hover,
+.product_2:hover {
+  transform: translateY(-5px);
+}
+
+/* Product image */
+/* Individual product container */
+.product_1,
+.product_2,
+.product_3,
+.product_4,
+.product_5,
+.product_6 {
+  background-color: #ffd700; /* Set the background color for all products */
+  width: 45%; /* Set the width of each product */
+  margin-bottom: 30px;
+  padding: 40px;
+  padding-left: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  box-sizing: border-box; /* Add this to include padding and border in the width calculation */
+}
+
+/* Hover effect */
+.product_1:hover,
+.product_2:hover,
+.product_3:hover,
+.product_4:hover,
+.product_5:hover,
+.product_6:hover {
+  transform: translateY(-5px);
+}
+
+/* Product image */
+.product_1 img
+{
+  width: 100%;
+  height: 400px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.product_2 img
+{
+  width: 100%;
+  height: 400px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.product_5 img{
+  width: 100%;
+  height: 400px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.product_3 img{
+  width: 100%;
+  height: 380px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.product_4 img,
+.product_6 img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* Product title */
+.product_1 h1,
+.product_2 h1,
+.product_3 h1,
+.product_4 h1,
+.product_5 h1,
+.product_6 h1 {
+  font-size: 1.8em;
+  margin: 0;
+  color: #333;
+}
+
+/* Additional information about the product */
+.product_1 p,
+.product_2 p,
+.product_3 p,
+.product_4 p,
+.product_5 p,
+.product_6 p {
+  font-size: 1.1em;
+  color: black;
+  line-height: 1.5;
+}
+
+/* List styling */
+.product_1 ul,
+.product_2 ul,
+.product_3 ul,
+.product_4 ul,
+.product_5 ul,
+.product_6 ul {
+  list-style-type: disc;
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+/* List items */
+.product_1 li,
+.product_2 li,
+.product_3 li,
+.product_4 li,
+.product_5 li,
+.product_6 li {
+  font-size: 1.1em;
+  color: black;
+  line-height: 1.5;
+}
+
+/* Add some space between paragraphs */
+.product_1 p + p,
+.product_2 p + p,
+.product_3 p + p,
+.product_4 p + p,
+.product_5 p + p,
+.product_6 p + p {
+  margin-top: 25px;
+}
+
+.footer {
+  background-color: #f8f9fa;
+  padding: 20px;
+  text-align: center;
+}
+
+.contact-info {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-info h2 {
+  color: #333;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.contact-info h3 {
+  color: #666;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.contact-info ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.contact-info ul li {
+  color: #777;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.contact-info ul li i {
+  margin-right: 5px;
+}
+
+
+.watsapp_float{
+  position: fixed;
+  bottom: 40px;
+  right: 20px;
+  top:90%;
+}
+
+
+@media (max-width: 760px) {
+  .nav-branding img{
+    top: 0px; /* Adjust top position as needed */
+    left: 12.3%;
+    width: 25%;
+  }
+  .overlay-text h1{
+    font-size: 30px;
+  }
+
+  .products {
+    margin: 2px;
+    padding: 2px;
+    flex-wrap: wrap; /* Allow columns to wrap when viewport width is less than 200px */
+  }
+
+  .product_1 {
+    flex: 100%; /* Each column takes up full width when wrapped */
+  }
+
+  .product_1 p {
+    text-align: justify; /* Justify text when wrapped */
+  }
+  
+  .product_2 {
+    flex: 100%; /* Each column takes up full width when wrapped */
+  }
+
+  .product_2 p {
+    text-align: justify; /* Justify text when wrapped */
+  }
+  .product_3 {
+    flex: 100%; /* Each column takes up full width when wrapped */
+  }
+
+  .product_3 p {
+    text-align: justify; /* Justify text when wrapped */
+  }
+  .product_4 {
+    flex: 100%; /* Each column takes up full width when wrapped */
+  }
+
+  .product_4 p {
+    text-align: justify; /* Justify text when wrapped */
+  }
+  .product_5 {
+    flex: 100%; /* Each column takes up full width when wrapped */
+  }
+
+  .product_5 p {
+    text-align: justify; /* Justify text when wrapped */
+  }
+  .product_6 {
+    flex: 100%; /* Each column takes up full width when wrapped */
+  }
+
+  .product_6 p {
+    text-align: justify; /* Justify text when wrapped */
+  }
+  .contact-info h2{
+     font-size: 15px;
+  }
+  .contact-info h3{
+      font-size: 13px;
+  }
+  .contact-info p{
+      font-size: 10px;
+  }
+  .watsapp_float img{
+    top: 80%;
+    opacity: 0.8;
+}
+}
+@media (max-width: 1030px){
+  .overlay-text h1{
+    font-size: 20px;
+  }
+}
+@media (max-width: 425px){
+  .overlay-text h1{
+    font-size: 10px;
+  }
+}
