@@ -1,641 +1,215 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products - Ananta Machinery</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" crossorigin="anonymous"/>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" crossorigin="anonymous">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #1a8080;
-            --secondary-color: #0d6efd;
-            --accent-color: #ffc107;
-            --light-bg: #f8f9fa;
-            --dark-text: #2c3e50;
-            --light-text: #ffffff;
-            --gradient1: linear-gradient(135deg, #1a8080 0%, #0d6efd 100%);
-            --gradient2: linear-gradient(135deg, #ffc107 0%, #ff9500 100%);
-            --gradient3: linear-gradient(135deg, #1a8080 0%, #0d6efd 50%, #15696f 100%);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            color: var(--dark-text);
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e8f4f8 100%);
-            background-attachment: fixed;
-            min-height: 100vh;
-            margin: 0;
-            padding: 0;
-        }
-
-        /* Navigation Styling */
-        .navbar {
-            background: var(--gradient3) !important;
-            box-shadow: 0 8px 32px rgba(26, 128, 128, 0.25);
-            padding: 1rem 2rem !important;
-            position: sticky !important;
-            top: 0 !important;
-            z-index: 1000 !important;
-            backdrop-filter: blur(10px);
-        }
-
-        .navbar-brand {
-            font-size: 1.8rem !important;
-            font-weight: 700;
-            background: var(--gradient2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: 0.5px;
-            animation: slideDown 0.6s ease-out;
-        }
-
-        .navbar-brand img {
-            height: 80px !important;
-            border-radius: 8px !important;
-            transition: transform 0.3s ease !important;
-        }
-
-        .navbar-brand img:hover {
-            transform: scale(1.05) !important;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .navbar .nav-link {
-            color: white !important;
-            font-weight: 500 !important;
-            margin: 0 10px !important;
-            position: relative !important;
-            transition: all 0.3s ease !important;
-            padding: 8px 15px !important;
-            border-radius: 6px !important;
-        }
-
-        .navbar .nav-link::after {
-            content: "" !important;
-            position: absolute !important;
-            bottom: 0 !important;
-            left: 50% !important;
-            width: 0 !important;
-            height: 3px !important;
-            background: var(--accent-color) !important;
-            transition: all 0.3s ease !important;
-            transform: translateX(-50%) !important;
-            border-radius: 2px !important;
-        }
-
-        .navbar .nav-link:hover {
-            background: rgba(255, 193, 7, 0.2) !important;
-            transform: translateY(-2px) !important;
-        }
-
-        .navbar .nav-link:hover::after {
-            width: 80% !important;
-        }
-
-        .navbar .nav-link.active {
-            background: rgba(255, 255, 255, 0.2) !important;
-            color: var(--accent-color) !important;
-        }
-
-        /* Products Header */
-        .products-header {
-            text-align: center;
-            padding: 80px 20px 60px;
-            background: var(--gradient1);
-            color: white;
-            position: relative;
-            overflow: hidden;
-            display: block;
-            width: 100%;
-        }
-
-        .products-header::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 30% 70%, rgba(255, 193, 7, 0.15) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        .products-header h1 {
-            font-size: 3.5rem;
-            margin-bottom: 15px;
-            position: relative;
-            z-index: 1;
-            font-weight: 800;
-            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        .products-header p {
-            font-size: 1.3rem;
-            margin: 0;
-            position: relative;
-            z-index: 1;
-            opacity: 0.95;
-            font-weight: 500;
-        }
-
-        /* Products Container */
-        .products-container {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e8f4f8 100%);
-            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="%231a8080" stroke-width="0.5" opacity="0.08"/><circle cx="30" cy="30" r="1.5" fill="%230d6efd" opacity="0.06"/></pattern></defs><rect width="60" height="60" fill="url(%23grid)"/></svg>');
-            background-attachment: fixed;
-            min-height: 100vh;
-            padding: 80px 20px;
-            display: block;
-            width: 100%;
-        }
-
-        .products-container .container {
-            max-width: 1300px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-            width: 100%;
-            align-items: stretch;
-        }
-
-        .product-card {
-            background: white;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 8px 25px rgba(26, 128, 128, 0.12);
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            border-top: 5px solid var(--accent-color);
-            height: 100%;
-            display: flex;
-            position: relative;
-            flex-direction: column;
-        }
-
-        .product-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--gradient2);
-            z-index: 10;
-        }
-
-        .product-card:hover {
-            transform: translateY(-15px) scale(1.02);
-            box-shadow: 0 25px 60px rgba(26, 128, 128, 0.3);
-        }
-
-        .product-image {
-            position: relative;
-            overflow: hidden;
-            height: 250px;
-            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
-        }
-
-        .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .product-card:hover .product-image img {
-            transform: scale(1.1);
-        }
-
-        .product-badge {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: var(--gradient2);
-            color: #000;
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
-            z-index: 5;
-        }
-
-        .product-body {
-            padding: 30px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-body h2 {
-            font-size: 1.4rem;
-            margin-bottom: 15px;
-            color: var(--primary-color);
-            transition: color 0.3s ease;
-            font-weight: 700;
-        }
-
-        .product-card:hover .product-body h2 {
-            color: var(--accent-color);
-        }
-
-        .product-body p {
-            color: #666;
-            font-size: 0.95rem;
-            line-height: 1.7;
-            margin-bottom: 15px;
-            flex: 1;
-        }
-
-        .features-list {
-            list-style: none;
-            padding: 0;
-            margin: 20px 0;
-        }
-
-        .features-list li {
-            padding: 8px 0;
-            padding-left: 25px;
-            position: relative;
-            color: #555;
-            font-size: 0.9rem;
-        }
-
-        .features-list li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--accent-color);
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-
-        /* Footer */
-        .footer {
-            background: var(--gradient3);
-            color: white;
-            padding: 60px 30px 30px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            margin-top: 20px;
-        }
-
-        .footer::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 20% 50%, rgba(255, 193, 7, 0.08) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        .contact-info {
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-info h2 {
-            color: white;
-            font-size: 2rem;
-            margin-bottom: 12px;
-            font-weight: 800;
-        }
-
-        .contact-info h3 {
-            color: var(--accent-color);
-            font-size: 1.4rem;
-            margin-bottom: 25px;
-            font-weight: 700;
-        }
-
-        .contact-info p {
-            margin: 12px 0;
-            font-size: 1.05rem;
-            color: rgba(255, 255, 255, 0.9);
-        }
-
-        .contact-info i {
-            color: var(--accent-color);
-            margin-right: 12px;
-            font-size: 1.1rem;
-        }
-
-        .watsapp_float {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 999;
-            transition: all 0.3s ease;
-        }
-
-        .watsapp_float:hover {
-            transform: scale(1.1);
-        }
-
-        .watsapp_float img {
-            width: 50px;
-            border-radius: 50%;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            .products-grid {
-                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-                gap: 30px;
-            }
-
-            .product-image {
-                height: 220px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .products-header h1 {
-                font-size: 2.5rem;
-            }
-
-            .products-header p {
-                font-size: 1rem;
-            }
-
-            .products-grid {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-
-            .product-image {
-                height: 200px;
-            }
-
-            .product-body {
-                padding: 25px;
-            }
-
-            .product-card {
-                border-top: 4px solid var(--accent-color);
-            }
-
-            .navbar {
-                padding: 0.8rem 1rem !important;
-            }
-
-            .navbar-brand img {
-                height: 60px !important;
-            }
-
-            .contact-info h2 {
-                font-size: 1.5rem;
-            }
-
-            .contact-info h3 {
-                font-size: 1.1rem;
-            }
-
-            .contact-info p {
-                font-size: 0.9rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .products-header h1 {
-                font-size: 1.8rem;
-            }
-
-            .products-header p {
-                font-size: 0.9rem;
-            }
-
-            .products-container {
-                padding: 50px 15px;
-            }
-
-            .product-body {
-                padding: 20px;
-            }
-
-            .product-body h2 {
-                font-size: 1.2rem;
-            }
-
-            .product-image {
-                height: 180px;
-            }
-
-            .product-badge {
-                padding: 6px 12px;
-                font-size: 0.75rem;
-            }
-        }
-    </style>
-</head>
-<body>
-<nav class="navbar navbar-expand-lg" style="background: linear-gradient(135deg, var(--primary-color) 0%, #15696f 100%); padding: 0.8rem 2rem;">
-  <div class="container-fluid px-4">
-    <a class="navbar-brand" href="index.html" style="display: flex; align-items: center; gap: 12px;">
-      <img src="product/pics/Anantamachinerylogo.JPG" alt="Ananta Machinery Logo" style="height: 80px; width: auto; border-radius: 8px;">
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation" style="border-color: white;">
-      <span class="navbar-toggler-icon" style="background-image: url('data:image/svg+xml;charset=utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Cpath stroke=%22white%22 stroke-linecap=%22round%22 stroke-miterlimit=%2210%22 stroke-width=%222%22 d=%22M4 7h22M4 15h22M4 23h22%22/%3E%3C/svg%3E');"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto gap-3">
-        <li class="nav-item"><a class="nav-link" href="index.html" style="color: white !important; font-weight: 500;">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="aboutus.html" style="color: white !important; font-weight: 500;">About</a></li>
-        <li class="nav-item"><a class="nav-link active" href="products.html" style="color: white !important; font-weight: 500;">Products</a></li>
-        <li class="nav-item"><a class="nav-link" href="clients.html" style="color: white !important; font-weight: 500;">Clients</a></li>
-        <li class="nav-item"><a class="nav-link" href="form.html" style="color: white !important; font-weight: 500;">Contact</a></li>
-      </ul>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | Ananta Machinery</title>
+  <meta name="description" content="Organic waste compost machines, sanitary napkin incinerators and vending machines, waste paper recycling, egg tray making and wood chipper machines.">
+  <meta name="theme-color" content="#101412">
+  <meta property="og:title" content="Products | Ananta Machinery">
+  <meta property="og:description" content="Organic waste compost machines, sanitary napkin incinerators and vending machines, waste paper recycling, egg tray making and wood chipper machines.">
+  <meta property="og:image" content="assets/img/hero-installation.webp">
+  <link rel="icon" href="assets/img/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head><body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Ananta Machinery home">
+        <img src="assets/img/logo.webp" alt="" width="52" height="43">
+        <span class="brand-text"><strong>ANANTA MACHINERY</strong><span>Engineered for Excellence</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="aboutus.html">About</a></li>
+          <li><a href="products.html" aria-current="page">Products</a></li>
+          <li><a href="clients.html">Clients</a></li>
+          <li><a href="form.html">Contact</a></li>
+          <li><a class="nav-cta" href="mailto:sales@anantamachinery.com?subject=Quotation%20Request&amp;body=Hello%20Ananta%20Machinery%20team%2C%0D%0A%0D%0AI%20would%20like%20a%20quotation%20for%20the%20following%20requirement.%0D%0A%0D%0AMACHINE%20%28please%20keep%20the%20one%20you%20need%20and%20delete%20the%20rest%29%3A%0D%0A-%20Organic%20Waste%20Compost%20Machine%0D%0A-%20Sanitary%20Napkin%20Incinerator%0D%0A-%20Sanitary%20Napkin%20Vending%20Machine%0D%0A-%20Waste%20Paper%20Recycling%20Machine%0D%0A-%20Egg%20Tray%20Making%20Machine%0D%0A-%20Wood%20Chipper%20Machine%0D%0A-%20Not%20sure%2C%20please%20recommend%20one%0D%0A%0D%0AQuantity%20%28units%29%3A%0D%0AType%20of%20waste%20and%20daily%20volume%20%28kg%2Fday%29%3A%0D%0A%0D%0ASITE%20DETAILS%0D%0AInstallation%20location%20%28city%2C%20state%29%3A%0D%0AType%20of%20site%20%28school%20%2F%20college%20%2F%20hospital%20%2F%20office%20%2F%20factory%20%2F%20housing%20society%20%2F%20other%29%3A%0D%0APower%20supply%20available%20%28single-phase%20%2F%20three-phase%29%3A%0D%0AInstallation%20and%20staff%20training%20required%20%28yes%20%2F%20no%29%3A%0D%0AExpected%20purchase%20timeline%3A%0D%0A%0D%0AMY%20DETAILS%0D%0AName%3A%0D%0ADesignation%3A%0D%0AOrganisation%3A%0D%0APhone%20%2F%20WhatsApp%3A%0D%0AEmail%3A%0D%0ABest%20time%20to%20call%3A%0D%0A%0D%0AAdditional%20requirements%20or%20questions%3A%0D%0A%0D%0A%0D%0AThank%20you%2C%0D%0A">Get a Quote</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
+
+    <section class="page-hero">
+      <div class="float-orb" aria-hidden="true"></div>
+      <div class="container">
+        <nav class="crumbs rise" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Products</span></nav>
+        <p class="eyebrow rise" style="--i:1">Our machines</p>
+        <h1 class="h-xl rise" style="--i:2">Premium waste management &amp; <span class="hl">recycling</span> machines</h1>
+        <p class="lead rise" style="--i:3">Six proven machines, each built to turn a specific waste stream into something useful. Pick one to get a tailored quote.</p>
+      </div>
+    </section>
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-3">
+          <article class="card product-card" id="compost" data-reveal style="--d:0">
+            <div class="product-media">
+              <img src="assets/img/compost-machine.webp" alt="Organic Waste Compost Machine" width="1000" height="750" loading="lazy">
+              <span class="tag">Bestseller</span>
+            </div>
+            <div class="product-body">
+              <h2>Organic Waste Compost Machine</h2>
+              <p>A state-of-the-art composter for managing organic waste efficiently and sustainably, built for campuses, canteens, housing societies and institutions.</p>
+              <ul class="checks"><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Highly efficient composting</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Reduces waste volume</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Odour-free operation</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Easy maintenance</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Durable stainless build</span></li></ul>
+              <a class="link-arrow" href="mailto:sales@anantamachinery.com?subject=Quotation%20Request%3A%20Organic%20Waste%20Compost%20Machine&amp;body=Hello%20Ananta%20Machinery%20team%2C%0D%0A%0D%0AI%20would%20like%20a%20quotation%20for%20the%20following%20requirement.%0D%0A%0D%0AMACHINE%3A%20Organic%20Waste%20Compost%20Machine%0D%0AQuantity%20%28units%29%3A%0D%0AOrganic%20waste%20generated%20per%20day%20%28kg%29%3A%0D%0AMain%20source%20of%20waste%20%28kitchen%20%2F%20canteen%20%2F%20garden%20%2F%20market%29%3A%0D%0A%0D%0ASITE%20DETAILS%0D%0AInstallation%20location%20%28city%2C%20state%29%3A%0D%0AType%20of%20site%20%28school%20%2F%20college%20%2F%20hospital%20%2F%20office%20%2F%20factory%20%2F%20housing%20society%20%2F%20other%29%3A%0D%0APower%20supply%20available%20%28single-phase%20%2F%20three-phase%29%3A%0D%0AInstallation%20and%20staff%20training%20required%20%28yes%20%2F%20no%29%3A%0D%0AExpected%20purchase%20timeline%3A%0D%0A%0D%0AMY%20DETAILS%0D%0AName%3A%0D%0ADesignation%3A%0D%0AOrganisation%3A%0D%0APhone%20%2F%20WhatsApp%3A%0D%0AEmail%3A%0D%0ABest%20time%20to%20call%3A%0D%0A%0D%0AAdditional%20requirements%20or%20questions%3A%0D%0A%0D%0A%0D%0AThank%20you%2C%0D%0A">Get a quote for this machine <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+          </article>
+          <article class="card product-card" id="incinerator" data-reveal style="--d:1">
+            <div class="product-media">
+              <img src="assets/img/napkin-incinerator.webp" alt="Sanitary Napkin Incinerator" width="800" height="1200" loading="lazy">
+              <span class="tag tag--green">Essential</span>
+            </div>
+            <div class="product-body">
+              <h2>Sanitary Napkin Incinerator</h2>
+              <p>Environment-friendly, hygienic disposal of used sanitary napkins, compact enough for any washroom.</p>
+              <ul class="checks"><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>8–10 napkins per cycle</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>80–100 napkins daily capacity</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>15 minutes per cycle</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Energy efficient</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Compact, wall-friendly design</span></li></ul>
+              <a class="link-arrow" href="mailto:sales@anantamachinery.com?subject=Quotation%20Request%3A%20Sanitary%20Napkin%20Incinerator&amp;body=Hello%20Ananta%20Machinery%20team%2C%0D%0A%0D%0AI%20would%20like%20a%20quotation%20for%20the%20following%20requirement.%0D%0A%0D%0AMACHINE%3A%20Sanitary%20Napkin%20Incinerator%0D%0AQuantity%20%28units%29%3A%0D%0AApprox.%20number%20of%20women%20using%20the%20facility%3A%0D%0ANumber%20of%20washrooms%20to%20be%20covered%3A%0D%0A%0D%0ASITE%20DETAILS%0D%0AInstallation%20location%20%28city%2C%20state%29%3A%0D%0AType%20of%20site%20%28school%20%2F%20college%20%2F%20hospital%20%2F%20office%20%2F%20factory%20%2F%20housing%20society%20%2F%20other%29%3A%0D%0APower%20supply%20available%20%28single-phase%20%2F%20three-phase%29%3A%0D%0AInstallation%20and%20staff%20training%20required%20%28yes%20%2F%20no%29%3A%0D%0AExpected%20purchase%20timeline%3A%0D%0A%0D%0AMY%20DETAILS%0D%0AName%3A%0D%0ADesignation%3A%0D%0AOrganisation%3A%0D%0APhone%20%2F%20WhatsApp%3A%0D%0AEmail%3A%0D%0ABest%20time%20to%20call%3A%0D%0A%0D%0AAdditional%20requirements%20or%20questions%3A%0D%0A%0D%0A%0D%0AThank%20you%2C%0D%0A">Get a quote for this machine <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+          </article>
+          <article class="card product-card" id="vending" data-reveal style="--d:2">
+            <div class="product-media product-media--contain">
+              <img src="assets/img/napkin-vending.webp" alt="Sanitary Napkin Vending Machine" width="330" height="298" loading="lazy">
+              <span class="tag">Health</span>
+            </div>
+            <div class="product-body">
+              <h2>Sanitary Napkin Vending Machine</h2>
+              <p>Provides easy access to menstrual hygiene products in schools, colleges and workplaces.</p>
+              <ul class="checks"><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Coin / token operated</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Reliable dispensing</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Hygienic and safe</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Promotes awareness</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Built for institutions</span></li></ul>
+              <a class="link-arrow" href="mailto:sales@anantamachinery.com?subject=Quotation%20Request%3A%20Sanitary%20Napkin%20Vending%20Machine&amp;body=Hello%20Ananta%20Machinery%20team%2C%0D%0A%0D%0AI%20would%20like%20a%20quotation%20for%20the%20following%20requirement.%0D%0A%0D%0AMACHINE%3A%20Sanitary%20Napkin%20Vending%20Machine%0D%0AQuantity%20%28units%29%3A%0D%0AApprox.%20number%20of%20women%20using%20the%20facility%3A%0D%0APreferred%20operation%20%28coin%20%2F%20free%20dispensing%29%3A%0D%0A%0D%0ASITE%20DETAILS%0D%0AInstallation%20location%20%28city%2C%20state%29%3A%0D%0AType%20of%20site%20%28school%20%2F%20college%20%2F%20hospital%20%2F%20office%20%2F%20factory%20%2F%20housing%20society%20%2F%20other%29%3A%0D%0APower%20supply%20available%20%28single-phase%20%2F%20three-phase%29%3A%0D%0AInstallation%20and%20staff%20training%20required%20%28yes%20%2F%20no%29%3A%0D%0AExpected%20purchase%20timeline%3A%0D%0A%0D%0AMY%20DETAILS%0D%0AName%3A%0D%0ADesignation%3A%0D%0AOrganisation%3A%0D%0APhone%20%2F%20WhatsApp%3A%0D%0AEmail%3A%0D%0ABest%20time%20to%20call%3A%0D%0A%0D%0AAdditional%20requirements%20or%20questions%3A%0D%0A%0D%0A%0D%0AThank%20you%2C%0D%0A">Get a quote for this machine <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+          </article>
+          <article class="card product-card" id="paper" data-reveal style="--d:0">
+            <div class="product-media">
+              <img src="assets/img/waste-paper.webp" alt="Waste Paper Recycling Machine" width="1000" height="667" loading="lazy">
+              <span class="tag tag--green">Popular</span>
+            </div>
+            <div class="product-body">
+              <h2>Waste Paper Recycling Machine</h2>
+              <p>Convert office and campus waste paper into useful new products, with no chemicals involved.</p>
+              <ul class="checks"><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Office stationery</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Carton boxes</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Tea cups</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Cotton rags</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>No chemicals</span></li></ul>
+              <a class="link-arrow" href="mailto:sales@anantamachinery.com?subject=Quotation%20Request%3A%20Waste%20Paper%20Recycling%20Machine&amp;body=Hello%20Ananta%20Machinery%20team%2C%0D%0A%0D%0AI%20would%20like%20a%20quotation%20for%20the%20following%20requirement.%0D%0A%0D%0AMACHINE%3A%20Waste%20Paper%20Recycling%20Machine%0D%0AQuantity%20%28units%29%3A%0D%0AWaste%20paper%20generated%20per%20day%20%28kg%29%3A%0D%0AIntended%20output%20%28e.g.%20paper%20sheets%2C%20files%2C%20boards%29%3A%0D%0A%0D%0ASITE%20DETAILS%0D%0AInstallation%20location%20%28city%2C%20state%29%3A%0D%0AType%20of%20site%20%28school%20%2F%20college%20%2F%20hospital%20%2F%20office%20%2F%20factory%20%2F%20housing%20society%20%2F%20other%29%3A%0D%0APower%20supply%20available%20%28single-phase%20%2F%20three-phase%29%3A%0D%0AInstallation%20and%20staff%20training%20required%20%28yes%20%2F%20no%29%3A%0D%0AExpected%20purchase%20timeline%3A%0D%0A%0D%0AMY%20DETAILS%0D%0AName%3A%0D%0ADesignation%3A%0D%0AOrganisation%3A%0D%0APhone%20%2F%20WhatsApp%3A%0D%0AEmail%3A%0D%0ABest%20time%20to%20call%3A%0D%0A%0D%0AAdditional%20requirements%20or%20questions%3A%0D%0A%0D%0A%0D%0AThank%20you%2C%0D%0A">Get a quote for this machine <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+          </article>
+          <article class="card product-card" id="egg-tray" data-reveal style="--d:1">
+            <div class="product-media">
+              <img src="assets/img/egg-tray.webp" alt="Egg Tray Making Machine" width="900" height="1200" loading="lazy">
+              <span class="tag">Industrial</span>
+            </div>
+            <div class="product-body">
+              <h2>Egg Tray Making Machine</h2>
+              <p>Paper-pulp moulding that turns waste paper into eco-friendly, protective egg trays.</p>
+              <ul class="checks"><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Waste paper pulping</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Shock resistant trays</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Reduces breakage</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Prevents damage in transit</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>100% recyclable</span></li></ul>
+              <a class="link-arrow" href="mailto:sales@anantamachinery.com?subject=Quotation%20Request%3A%20Egg%20Tray%20Making%20Machine&amp;body=Hello%20Ananta%20Machinery%20team%2C%0D%0A%0D%0AI%20would%20like%20a%20quotation%20for%20the%20following%20requirement.%0D%0A%0D%0AMACHINE%3A%20Egg%20Tray%20Making%20Machine%0D%0AQuantity%20%28units%29%3A%0D%0ARequired%20output%20%28trays%20per%20hour%29%3A%0D%0ARaw%20material%20available%20%28waste%20paper%20%2F%20cardboard%29%3A%0D%0A%0D%0ASITE%20DETAILS%0D%0AInstallation%20location%20%28city%2C%20state%29%3A%0D%0AType%20of%20site%20%28school%20%2F%20college%20%2F%20hospital%20%2F%20office%20%2F%20factory%20%2F%20housing%20society%20%2F%20other%29%3A%0D%0APower%20supply%20available%20%28single-phase%20%2F%20three-phase%29%3A%0D%0AInstallation%20and%20staff%20training%20required%20%28yes%20%2F%20no%29%3A%0D%0AExpected%20purchase%20timeline%3A%0D%0A%0D%0AMY%20DETAILS%0D%0AName%3A%0D%0ADesignation%3A%0D%0AOrganisation%3A%0D%0APhone%20%2F%20WhatsApp%3A%0D%0AEmail%3A%0D%0ABest%20time%20to%20call%3A%0D%0A%0D%0AAdditional%20requirements%20or%20questions%3A%0D%0A%0D%0A%0D%0AThank%20you%2C%0D%0A">Get a quote for this machine <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+          </article>
+          <article class="card product-card" id="wood-chipper" data-reveal style="--d:2">
+            <div class="product-media product-media--contain">
+              <img src="assets/img/wood-chipper.webp" alt="Wood Chipper Machine" width="225" height="225" loading="lazy">
+              <span class="tag tag--green">Heavy duty</span>
+            </div>
+            <div class="product-body">
+              <h2>Wood Chipper Machine</h2>
+              <p>Reduces branches and wood waste into small chips for recycling, mulch and reuse.</p>
+              <ul class="checks"><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Portable design</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Mounted on wheels</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Collection bin</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Safe hopper</span></li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>High efficiency</span></li></ul>
+              <a class="link-arrow" href="mailto:sales@anantamachinery.com?subject=Quotation%20Request%3A%20Wood%20Chipper%20Machine&amp;body=Hello%20Ananta%20Machinery%20team%2C%0D%0A%0D%0AI%20would%20like%20a%20quotation%20for%20the%20following%20requirement.%0D%0A%0D%0AMACHINE%3A%20Wood%20Chipper%20Machine%0D%0AQuantity%20%28units%29%3A%0D%0AType%20of%20material%20%28branches%20%2F%20garden%20waste%20%2F%20timber%29%3A%0D%0AApprox.%20volume%20to%20process%20per%20day%3A%0D%0A%0D%0ASITE%20DETAILS%0D%0AInstallation%20location%20%28city%2C%20state%29%3A%0D%0AType%20of%20site%20%28school%20%2F%20college%20%2F%20hospital%20%2F%20office%20%2F%20factory%20%2F%20housing%20society%20%2F%20other%29%3A%0D%0APower%20supply%20available%20%28single-phase%20%2F%20three-phase%29%3A%0D%0AInstallation%20and%20staff%20training%20required%20%28yes%20%2F%20no%29%3A%0D%0AExpected%20purchase%20timeline%3A%0D%0A%0D%0AMY%20DETAILS%0D%0AName%3A%0D%0ADesignation%3A%0D%0AOrganisation%3A%0D%0APhone%20%2F%20WhatsApp%3A%0D%0AEmail%3A%0D%0ABest%20time%20to%20call%3A%0D%0A%0D%0AAdditional%20requirements%20or%20questions%3A%0D%0A%0D%0A%0D%0AThank%20you%2C%0D%0A">Get a quote for this machine <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Every machine includes</p>
+          <h2 class="h-lg">More than just a machine</h2>
+        </div>
+        <div class="grid grid-4">
+          <div class="card feature" data-reveal><div class="feature-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></div><h3>Site assessment</h3><p>We help size the right unit for your waste type and volume.</p></div>
+          <div class="card feature" data-reveal style="--d:1"><div class="feature-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><h3>Delivery &amp; installation</h3><p>Delivered and commissioned by our own engineers.</p></div>
+          <div class="card feature" data-reveal style="--d:2"><div class="feature-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Staff training</h3><p>Your team learns safe, efficient day-to-day operation.</p></div>
+          <div class="card feature" data-reveal style="--d:3"><div class="feature-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>Maintenance support</h3><p>Technical help and servicing whenever you need it.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-band" data-reveal="zoom">
+          <div>
+            <h2 class="h-lg">Not sure which machine fits?</h2>
+            <p>Share your waste type and daily volume. Our team will recommend the right machine and size.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn--dark" href="mailto:sales@anantamachinery.com?subject=Quotation%20Request&amp;body=Hello%20Ananta%20Machinery%20team%2C%0D%0A%0D%0AI%20would%20like%20a%20quotation%20for%20the%20following%20requirement.%0D%0A%0D%0AMACHINE%20%28please%20keep%20the%20one%20you%20need%20and%20delete%20the%20rest%29%3A%0D%0A-%20Organic%20Waste%20Compost%20Machine%0D%0A-%20Sanitary%20Napkin%20Incinerator%0D%0A-%20Sanitary%20Napkin%20Vending%20Machine%0D%0A-%20Waste%20Paper%20Recycling%20Machine%0D%0A-%20Egg%20Tray%20Making%20Machine%0D%0A-%20Wood%20Chipper%20Machine%0D%0A-%20Not%20sure%2C%20please%20recommend%20one%0D%0A%0D%0AQuantity%20%28units%29%3A%0D%0AType%20of%20waste%20and%20daily%20volume%20%28kg%2Fday%29%3A%0D%0A%0D%0ASITE%20DETAILS%0D%0AInstallation%20location%20%28city%2C%20state%29%3A%0D%0AType%20of%20site%20%28school%20%2F%20college%20%2F%20hospital%20%2F%20office%20%2F%20factory%20%2F%20housing%20society%20%2F%20other%29%3A%0D%0APower%20supply%20available%20%28single-phase%20%2F%20three-phase%29%3A%0D%0AInstallation%20and%20staff%20training%20required%20%28yes%20%2F%20no%29%3A%0D%0AExpected%20purchase%20timeline%3A%0D%0A%0D%0AMY%20DETAILS%0D%0AName%3A%0D%0ADesignation%3A%0D%0AOrganisation%3A%0D%0APhone%20%2F%20WhatsApp%3A%0D%0AEmail%3A%0D%0ABest%20time%20to%20call%3A%0D%0A%0D%0AAdditional%20requirements%20or%20questions%3A%0D%0A%0D%0A%0D%0AThank%20you%2C%0D%0A">Request a quote <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="btn btn--outline" href="tel:+919999669976"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Ananta Machinery home">
+            <img src="assets/img/logo.webp" alt="" width="52" height="43" loading="lazy">
+            <span class="brand-text"><strong style="color:#fff">ANANTA MACHINERY</strong><span>Engineered for Excellence</span></span>
+          </a>
+          <p>Eco-friendly waste recycling machines, designed and installed across India and abroad. One step towards waste to wealth.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="clients.html">Clients</a></li>
+            <li><a href="form.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Machines</h3>
+          <ul>
+            <li><a href="products.html#compost">Organic Waste Composter</a></li>
+            <li><a href="products.html#incinerator">Sanitary Napkin Incinerator</a></li>
+            <li><a href="products.html#vending">Sanitary Napkin Vending</a></li>
+            <li><a href="products.html#paper">Waste Paper Recycling</a></li>
+            <li><a href="products.html#egg-tray">Egg Tray Making</a></li>
+            <li><a href="products.html#wood-chipper">Wood Chipper</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Get in touch</h3>
+          <ul class="footer-contact">
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><a href="tel:+919999669976">+91 99996 69976</a><br><a href="tel:+919711198312">+91 97111 98312</a></span></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:sales@anantamachinery.com">sales@anantamachinery.com</a></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>G-17, Ground Floor, Vishwakarma Colony, New Delhi – 110044</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Ananta Machinery. All rights reserved.</span>
+        <span>One Step Towards Waste To Wealth</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="fab-stack">
+    <button class="to-top" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg></button>
+    <a class="wa-fab" href="https://wa.me/919999669976?text=Hi%20Ananta%20Machinery%2C%20I%27d%20like%20to%20know%20more%20about%20your%20machines." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="icon icon--fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
   </div>
-</nav>
-    
-    <div class="products-header">
-        <h1>Our Products</h1>
-        <p>Premium Waste Management & Recycling Solutions</p>
-    </div>
-
-    <div class="products-container">
-        <div class="container">
-            <div class="products-grid">
-            <!-- Product 1 -->
-            <div class="product-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="product-image">
-                    <img src="product/pics/compostMachine.jpg" alt="Organic Waste Compost Machine">
-                    <div class="product-badge">Featured</div>
-                </div>
-                <div class="product-body">
-                    <h2>🌿 Organic Waste Compost Machine</h2>
-                    <p>State-of-the-art solution for managing organic waste efficiently and sustainably.</p>
-                    <ul class="features-list">
-                        <li>Highly efficient composting</li>
-                        <li>Reduces waste volume</li>
-                        <li>Odor-free operation</li>
-                        <li>Easy maintenance</li>
-                        <li>Durable construction</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Product 2 -->
-            <div class="product-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="product-image">
-                    <img src="product/pics/waste_paper.jpg" alt="Waste Paper Recycling Machine">
-                    <div class="product-badge">Popular</div>
-                </div>
-                <div class="product-body">
-                    <h2>📄 Waste Paper Recycling Machine</h2>
-                    <p>Convert waste paper into new products through efficient recycling process.</p>
-                    <ul class="features-list">
-                        <li>Office stationery</li>
-                        <li>Carton boxes</li>
-                        <li>Tea cups</li>
-                        <li>Cotton rags</li>
-                        <li>No chemicals</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Product 3 -->
-            <div class="product-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="product-image">
-                    <img src="product/pics/sanitary_napkin.jpg" alt="Sanitary Napkin Incinerator">
-                    <div class="product-badge">Essential</div>
-                </div>
-                <div class="product-body">
-                    <h2>♀️ Sanitary Napkin Incinerator</h2>
-                    <p>Environment-friendly disposal of sanitary napkins for schools & offices.</p>
-                    <ul class="features-list">
-                        <li>8-10 napkins per cycle</li>
-                        <li>80-100 daily capacity</li>
-                        <li>15 mins per cycle</li>
-                        <li>Energy efficient</li>
-                        <li>Compact design</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Product 4 -->
-            <div class="product-card" data-aos="fade-up" data-aos-delay="400">
-                <div class="product-image">
-                    <img src="product/pics/napkin_vending.jpeg" alt="Sanitary Napkin Vending Machine">
-                    <div class="product-badge">Health</div>
-                </div>
-                <div class="product-body">
-                    <h2>🏫 Sanitary Napkin Vending Machine</h2>
-                    <p>Provides easy access to menstrual hygiene products in schools & colleges.</p>
-                    <ul class="features-list">
-                        <li>Coin/token operated</li>
-                        <li>Reliable dispensing</li>
-                        <li>Hygienic & safe</li>
-                        <li>Promotes awareness</li>
-                        <li>For institutions</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Product 5 -->
-            <div class="product-card" data-aos="fade-up" data-aos-delay="500">
-                <div class="product-image">
-                    <img src="product/pics/eggTray.jpg" alt="Egg Tray Making Machine">
-                    <div class="product-badge">Industrial</div>
-                </div>
-                <div class="product-body">
-                    <h2>🥚 Egg Tray Making Machine</h2>
-                    <p>Paper pulp molding to create eco-friendly egg trays from waste paper.</p>
-                    <ul class="features-list">
-                        <li>Waste paper pulping</li>
-                        <li>Shock resistant</li>
-                        <li>Prevents damage</li>
-                        <li>Reduces breakage</li>
-                        <li>100% recyclable</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Product 6 -->
-            <div class="product-card" data-aos="fade-up" data-aos-delay="600">
-                <div class="product-image">
-                    <img src="product/pics/woodchipper.jpeg" alt="Wood Chipper Machine">
-                    <div class="product-badge">Premium</div>
-                </div>
-                <div class="product-body">
-                    <h2>🪵 Wood Chipper Machine</h2>
-                    <p>Reduces wood into smaller chips for recycling and reuse purposes.</p>
-                    <ul class="features-list">
-                        <li>Portable design</li>
-                        <li>Mounted on wheels</li>
-                        <li>Collection bin</li>
-                        <li>Safe hopper</li>
-                        <li>High efficiency</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="footer">
-        <div class="contact-info">
-            <h2>INTERESTED IN KNOWING MORE?</h2>
-            <h3>CONNECT WITH US</h3>
-            <p><i class="fas fa-phone"></i> +919999669976, +919711198312</p>
-            <p><i class="fas fa-envelope"></i> sales@anantamachinery.com</p>
-            <p><i class="fas fa-map-marker-alt"></i> G-17, Ground floor, Vishwakarma Colony, New Delhi- 110044</p>
-        </div>
-
-        <div class="watsapp_float">
-            <a href="https://wa.me//+919999669976" target="_blank">
-                <img src="product/pics/watsapp.jpeg" alt="WhatsApp">
-            </a>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" crossorigin="anonymous"></script>
-    <script>
-        AOS.init({
-            duration: 800,
-            easing: 'ease-in-out-cubic',
-            once: false,
-            mirror: true
-        });
-    </script>
 </body>
 </html>

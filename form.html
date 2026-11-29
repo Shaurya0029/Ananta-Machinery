@@ -1,1242 +1,175 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - Ananta Machinery</title>
-    
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
-    
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Styles -->
-    <style>
-        /* ============================================
-           CONTACT US PAGE - STYLES
-           ============================================ */
-
-        /* Reset & Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background-color: #f5f7fa;
-            color: #2c3e50;
-            line-height: 1.6;
-        }
-
-        /* ============================================
-           NAVIGATION BAR
-           ============================================ */
-
-        .navbar {
-            background: linear-gradient(135deg, #1a8080 0%, #15696f 100%) !important;
-            box-shadow: 0 4px 15px rgba(26, 128, 128, 0.2) !important;
-            position: sticky !important;
-            top: 0 !important;
-            z-index: 1000 !important;
-            padding: 15px 30px !important;
-        }
-
-        .navbar-brand img {
-            height: 80px;
-            border-radius: 8px;
-            transition: transform 0.3s ease;
-        }
-
-        .navbar-brand img:hover {
-            transform: scale(1.05);
-        }
-
-        .navbar-nav {
-            display: flex !important;
-            gap: 30px !important;
-        }
-
-        .nav-link {
-            color: white !important;
-            text-decoration: none !important;
-            font-size: 1rem !important;
-            font-weight: 500 !important;
-            transition: all 0.3s ease !important;
-            position: relative !important;
-            padding: 0 !important;
-        }
-
-        .nav-link::after {
-            content: "";
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #ffc107;
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after,
-        .nav-link.active::after {
-            width: 100%;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            color: #ffc107 !important;
-        }
-
-        .navbar-toggler {
-            border-color: white !important;
-        }
-
-        .navbar-toggler-icon {
-            background-image: url('data:image/svg+xml;charset=utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Cpath stroke=%22white%22 stroke-linecap=%22round%22 stroke-miterlimit=%2210%22 stroke-width=%222%22 d=%22M4 7h22M4 15h22M4 23h22%22/%3E%3C/svg%3E');
-        }
-
-        /* ============================================
-           HEADER SECTION
-           ============================================ */
-
-        .header {
-            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
-            padding: 80px 20px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -10%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(26, 128, 128, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            z-index: 0;
-        }
-
-        .header::after {
-            content: '';
-            position: absolute;
-            bottom: -30%;
-            left: -5%;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(13, 110, 253, 0.08) 0%, transparent 70%);
-            border-radius: 50%;
-            z-index: 0;
-        }
-
-        .header-content {
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-            animation: slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .header-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(2rem, 8vw, 3.5rem);
-            color: #1a8080;
-            margin-bottom: 20px;
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
-
-        .header-subtitle {
-            font-size: clamp(1rem, 3vw, 1.25rem);
-            color: #666;
-            font-weight: 500;
-            line-height: 1.6;
-        }
-
-        /* ============================================
-           CONTACT SECTION
-           ============================================ */
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .contact-section {
-            padding: 80px 20px;
-            animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards;
-        }
-
-        .contact-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: start;
-        }
-
-        /* Left Column: Contact Information */
-
-        .contact-info-column {
-            animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s backwards;
-        }
-
-        .info-card {
-            background: white;
-            border-radius: 16px;
-            padding: 50px 40px;
-            box-shadow: 0 10px 40px rgba(26, 128, 128, 0.08);
-            border: 1px solid rgba(26, 128, 128, 0.08);
-            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .info-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 300px;
-            height: 300px;
-            background: linear-gradient(135deg, rgba(26, 128, 128, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            transition: all 0.6s ease;
-            z-index: 0;
-        }
-
-        .info-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(26, 128, 128, 0.12);
-        }
-
-        .info-card:hover::before {
-            top: -20%;
-            right: -20%;
-        }
-
-        .info-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.8rem;
-            color: #1a8080;
-            margin-bottom: 12px;
-            font-weight: 700;
-            position: relative;
-            z-index: 1;
-        }
-
-        .info-description {
-            color: #666;
-            margin-bottom: 40px;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            position: relative;
-            z-index: 1;
-        }
-
-        .info-item {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 35px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .info-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #1a8080 0%, #0d6efd 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.3rem;
-            flex-shrink: 0;
-            transition: all 0.35s ease;
-            box-shadow: 0 8px 20px rgba(26, 128, 128, 0.2);
-        }
-
-        .info-item:hover .info-icon {
-            transform: scale(1.1) rotateY(15deg);
-            box-shadow: 0 12px 30px rgba(26, 128, 128, 0.3);
-        }
-
-        .info-content h3 {
-            font-size: 1.1rem;
-            color: #2c3e50;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .info-content p,
-        .info-content a {
-            color: #666;
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-
-        .info-content a {
-            text-decoration: none;
-            color: #1a8080;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-
-        .info-content a:hover {
-            color: #0d6efd;
-            transform: translateX(5px);
-        }
-
-        /* Social Media */
-
-        .social-media {
-            margin-top: 45px;
-            padding-top: 35px;
-            border-top: 1px solid rgba(26, 128, 128, 0.1);
-            position: relative;
-            z-index: 1;
-        }
-
-        .social-media h3 {
-            font-size: 1.1rem;
-            color: #2c3e50;
-            margin-bottom: 15px;
-            font-weight: 700;
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 12px;
-        }
-
-        .social-icon {
-            width: 45px;
-            height: 45px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.1rem;
-            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            text-decoration: none;
-        }
-
-        .social-icon.linkedin {
-            background: linear-gradient(135deg, #0077B5 0%, #00509e 100%);
-        }
-
-        .social-icon.twitter {
-            background: linear-gradient(135deg, #1DA1F2 0%, #1a8dd8 100%);
-        }
-
-        .social-icon.instagram {
-            background: linear-gradient(135deg, #E4405F 0%, #d42e7a 100%);
-        }
-
-        .social-icon.facebook {
-            background: linear-gradient(135deg, #1877F2 0%, #0a66c2 100%);
-        }
-
-        .social-icon:hover {
-            transform: translateY(-5px) scale(1.1);
-            box-shadow: 0 12px 30px rgba(26, 128, 128, 0.3);
-        }
-
-        /* Right Column: Contact Form */
-
-        .contact-form-column {
-            animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s backwards;
-        }
-
-        .form-card {
-            background: white;
-            border-radius: 16px;
-            padding: 50px 40px;
-            box-shadow: 0 10px 40px rgba(26, 128, 128, 0.08);
-            border: 1px solid rgba(26, 128, 128, 0.08);
-            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .form-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 300px;
-            height: 300px;
-            background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            transition: all 0.6s ease;
-            z-index: 0;
-        }
-
-        .form-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(26, 128, 128, 0.12);
-        }
-
-        .form-card:hover::before {
-            top: -20%;
-            right: -20%;
-        }
-
-        .form-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.8rem;
-            color: #1a8080;
-            margin-bottom: 12px;
-            font-weight: 700;
-            position: relative;
-            z-index: 1;
-        }
-
-        .form-description {
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-form {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Form Groups */
-
-        .form-group {
-            margin-bottom: 25px;
-            display: flex;
-            flex-direction: column;
-            animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-            opacity: 0;
-        }
-
-        .form-group:nth-child(1) { animation-delay: 0.5s; }
-        .form-group:nth-child(2) { animation-delay: 0.6s; }
-        .form-group:nth-child(3) { animation-delay: 0.7s; }
-        .form-group:nth-child(4) { animation-delay: 0.8s; }
-        .form-group:nth-child(5) { animation-delay: 0.9s; }
-
-        .form-label {
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .required {
-            color: #e74c3c;
-            font-weight: 700;
-        }
-
-        .form-input,
-        .form-select,
-        .form-textarea {
-            padding: 14px 16px;
-            border: 2px solid #e0e8f0;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 0.95rem;
-            color: #2c3e50;
-            background: linear-gradient(135deg, #fafbfd 0%, #f5f7fc 100%);
-            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            outline: none;
-        }
-
-        .form-input::placeholder,
-        .form-textarea::placeholder {
-            color: #a8b5c8;
-        }
-
-        .form-input:hover,
-        .form-select:hover,
-        .form-textarea:hover {
-            border-color: #c0cfe8;
-            background: linear-gradient(135deg, #fdfeff 0%, #f8fbfd 100%);
-            box-shadow: 0 4px 12px rgba(26, 128, 128, 0.08);
-        }
-
-        .form-input:focus,
-        .form-select:focus,
-        .form-textarea:focus {
-            border-color: #1a8080;
-            background: white;
-            box-shadow: 0 0 0 6px rgba(26, 128, 128, 0.15), 0 8px 25px rgba(26, 128, 128, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .form-textarea {
-            resize: vertical;
-            min-height: 150px;
-            font-family: inherit;
-        }
-
-        .form-select {
-            cursor: pointer;
-            appearance: none;
-            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a8080' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-            background-repeat: no-repeat;
-            background-position: right 12px center;
-            background-size: 20px;
-            padding-right: 40px;
-        }
-
-        .form-error {
-            color: #e74c3c;
-            font-size: 0.85rem;
-            margin-top: 6px;
-            display: none;
-        }
-
-        .form-error.show {
-            display: block;
-        }
-
-        /* Submit Button */
-
-        .submit-button {
-            width: 100%;
-            padding: 16px 30px;
-            background: linear-gradient(135deg, #1a8080 0%, #0d6efd 50%, #1a8080 100%);
-            background-size: 200% 200%;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 1.05rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 8px 25px rgba(26, 128, 128, 0.3);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 10px;
-            animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1s backwards;
-        }
-
-        .submit-button::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s ease, height 0.6s ease;
-            z-index: 0;
-        }
-
-        .submit-button:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .submit-button:hover {
-            transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 15px 40px rgba(26, 128, 128, 0.4);
-            background-position: 200% center;
-        }
-
-        .submit-button:active {
-            transform: translateY(-2px) scale(0.98);
-        }
-
-        .submit-button > * {
-            position: relative;
-            z-index: 1;
-            transition: all 0.35s ease;
-        }
-
-        .submit-button:hover i {
-            transform: translateX(5px) rotate(20deg);
-        }
-
-        .form-note {
-            text-align: center;
-            color: #999;
-            font-size: 0.85rem;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(26, 128, 128, 0.1);
-        }
-
-        /* ============================================
-           MAP SECTION
-           ============================================ */
-
-        .map-section {
-            padding: 80px 20px;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
-        }
-
-        .map-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            text-align: center;
-            animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .map-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: 2rem;
-            color: #1a8080;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .map-subtitle {
-            color: #666;
-            margin-bottom: 40px;
-            font-size: 1rem;
-        }
-
-        .map-wrapper {
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 15px 50px rgba(26, 128, 128, 0.12);
-            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .map-wrapper:hover {
-            box-shadow: 0 25px 70px rgba(26, 128, 128, 0.18);
-            transform: translateY(-5px);
-        }
-
-        .map-wrapper iframe {
-            width: 100%;
-            height: 500px;
-            border: none;
-        }
-
-        /* ============================================
-           FOOTER
-           ============================================ */
-
-        .footer {
-            background: linear-gradient(135deg, #2c3e50 0%, #1a8080 100%);
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .footer-content p {
-            margin-bottom: 15px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: white;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .footer-links a:hover {
-            color: #ffc107;
-            transform: translateY(-3px);
-        }
-
-        /* ============================================
-           ANIMATIONS
-           ============================================ */
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* ============================================
-           RESPONSIVE DESIGN
-           ============================================ */
-
-        /* Tablet (768px and below) */
-        @media (max-width: 768px) {
-            .nav-menu {
-                display: none;
-                position: absolute;
-                top: 80px;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                background: #1a8080;
-                padding: 20px 0;
-                gap: 0;
-            }
-
-            .nav-menu.active {
-                display: flex;
-            }
-
-            .nav-item {
-                padding: 15px 20px;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .header {
-                padding: 60px 20px;
-            }
-
-            .header-title {
-                font-size: 2rem;
-            }
-
-            .header-subtitle {
-                font-size: 1rem;
-            }
-
-            .contact-wrapper {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .info-card,
-            .form-card {
-                padding: 40px 25px;
-            }
-
-            .contact-section {
-                padding: 60px 20px;
-            }
-
-            .map-wrapper iframe {
-                height: 350px;
-            }
-
-            .nav-container {
-                height: 70px;
-            }
-
-            .nav-logo {
-                gap: 8px;
-                font-size: 1.1rem;
-            }
-
-            .nav-logo img {
-                height: 40px;
-            }
-        }
-
-        /* Mobile (480px and below) */
-        @media (max-width: 480px) {
-            .header {
-                padding: 50px 15px;
-            }
-
-            .header-title {
-                font-size: 1.5rem;
-            }
-
-            .header-subtitle {
-                font-size: 0.95rem;
-            }
-
-            .contact-section {
-                padding: 40px 15px;
-            }
-
-            .info-card,
-            .form-card {
-                padding: 30px 20px;
-            }
-
-            .info-title,
-            .form-title {
-                font-size: 1.5rem;
-            }
-
-            .info-item {
-                gap: 15px;
-                margin-bottom: 25px;
-            }
-
-            .info-icon {
-                width: 45px;
-                height: 45px;
-                font-size: 1.1rem;
-            }
-
-            .form-input,
-            .form-select,
-            .form-textarea {
-                padding: 12px 14px;
-                font-size: 1rem;
-            }
-
-            .form-group {
-                margin-bottom: 20px;
-            }
-
-            .form-textarea {
-                min-height: 120px;
-            }
-
-            .submit-button {
-                padding: 14px 24px;
-                font-size: 0.95rem;
-            }
-
-            .map-section {
-                padding: 60px 15px;
-            }
-
-            .map-wrapper iframe {
-                height: 300px;
-            }
-
-            .social-icons {
-                gap: 10px;
-            }
-
-            .social-icon {
-                width: 40px;
-                height: 40px;
-                font-size: 1rem;
-            }
-
-            .footer-links {
-                gap: 15px;
-            }
-        }
-
-        /* Small Mobile (360px and below) */
-        @media (max-width: 360px) {
-            .header-title {
-                font-size: 1.3rem;
-            }
-
-            .info-card,
-            .form-card {
-                padding: 25px 15px;
-            }
-
-            .nav-container {
-                padding: 0 15px;
-            }
-
-            .submit-button {
-                flex-direction: column;
-                gap: 8px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid px-4">
-            <a class="navbar-brand" href="index.html" style="display: flex; align-items: center; gap: 12px;">
-                <img src="form/Anantamachinerylogo.JPG" alt="Ananta Machinery Logo">
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation" style="border-color: white;">
-                <span class="navbar-toggler-icon" style="background-image: url('data:image/svg+xml;charset=utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Cpath stroke=%22white%22 stroke-linecap=%22round%22 stroke-miterlimit=%2210%22 stroke-width=%222%22 d=%22M4 7h22M4 15h22M4 23h22%22/%3E%3C/svg%3E');"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto gap-3">
-                    <li class="nav-item"><a class="nav-link" href="index.html" style="color: white !important; font-weight: 500;">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="aboutus.html" style="color: white !important; font-weight: 500;">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="products.html" style="color: white !important; font-weight: 500;">Products</a></li>
-                    <li class="nav-item"><a class="nav-link" href="clients.html" style="color: white !important; font-weight: 500;">Clients</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="form.html" style="color: white !important; font-weight: 500;">Contact</a></li>
-                </ul>
-            </div>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Ananta Machinery</title>
+  <meta name="description" content="Get in touch with Ananta Machinery for quotes, product information and support. Call +91 99996 69976 or email sales@anantamachinery.com.">
+  <meta name="theme-color" content="#101412">
+  <meta property="og:title" content="Contact Us | Ananta Machinery">
+  <meta property="og:description" content="Get in touch with Ananta Machinery for quotes, product information and support. Call +91 99996 69976 or email sales@anantamachinery.com.">
+  <meta property="og:image" content="assets/img/hero-installation.webp">
+  <link rel="icon" href="assets/img/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head><body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Ananta Machinery home">
+        <img src="assets/img/logo.webp" alt="" width="52" height="43">
+        <span class="brand-text"><strong>ANANTA MACHINERY</strong><span>Engineered for Excellence</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="aboutus.html">About</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="clients.html">Clients</a></li>
+          <li><a href="form.html" aria-current="page">Contact</a></li>
+          <li><a class="nav-cta" href="mailto:sales@anantamachinery.com?subject=Quotation%20Request&amp;body=Hello%20Ananta%20Machinery%20team%2C%0D%0A%0D%0AI%20would%20like%20a%20quotation%20for%20the%20following%20requirement.%0D%0A%0D%0AMACHINE%20%28please%20keep%20the%20one%20you%20need%20and%20delete%20the%20rest%29%3A%0D%0A-%20Organic%20Waste%20Compost%20Machine%0D%0A-%20Sanitary%20Napkin%20Incinerator%0D%0A-%20Sanitary%20Napkin%20Vending%20Machine%0D%0A-%20Waste%20Paper%20Recycling%20Machine%0D%0A-%20Egg%20Tray%20Making%20Machine%0D%0A-%20Wood%20Chipper%20Machine%0D%0A-%20Not%20sure%2C%20please%20recommend%20one%0D%0A%0D%0AQuantity%20%28units%29%3A%0D%0AType%20of%20waste%20and%20daily%20volume%20%28kg%2Fday%29%3A%0D%0A%0D%0ASITE%20DETAILS%0D%0AInstallation%20location%20%28city%2C%20state%29%3A%0D%0AType%20of%20site%20%28school%20%2F%20college%20%2F%20hospital%20%2F%20office%20%2F%20factory%20%2F%20housing%20society%20%2F%20other%29%3A%0D%0APower%20supply%20available%20%28single-phase%20%2F%20three-phase%29%3A%0D%0AInstallation%20and%20staff%20training%20required%20%28yes%20%2F%20no%29%3A%0D%0AExpected%20purchase%20timeline%3A%0D%0A%0D%0AMY%20DETAILS%0D%0AName%3A%0D%0ADesignation%3A%0D%0AOrganisation%3A%0D%0APhone%20%2F%20WhatsApp%3A%0D%0AEmail%3A%0D%0ABest%20time%20to%20call%3A%0D%0A%0D%0AAdditional%20requirements%20or%20questions%3A%0D%0A%0D%0A%0D%0AThank%20you%2C%0D%0A">Get a Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <section class="page-hero">
+      <div class="float-orb" aria-hidden="true"></div>
+      <div class="container">
+        <nav class="crumbs rise" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+        <p class="eyebrow rise" style="--i:1">Contact us</p>
+        <h1 class="h-xl rise" style="--i:2">Let's talk about your <span class="hl">waste</span></h1>
+        <p class="lead rise" style="--i:3">We'd love to hear from you. Send us a message and our team will get back to you within 24 hours.</p>
+      </div>
+    </section>
+  <main id="main">
+    <section class="section">
+      <div class="container contact-layout">
+        <div class="info-list" data-reveal="left">
+          <div class="card info-item"><div class="feature-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h3>Visit us</h3><p>G-17, Ground Floor, Vishwakarma Colony, New Delhi – 110044</p></div></div>
+          <div class="card info-item"><div class="feature-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><h3>Call us</h3><a href="tel:+919999669976">+91 99996 69976</a><br><a href="tel:+919711198312">+91 97111 98312</a></div></div>
+          <div class="card info-item"><div class="feature-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><h3>Email us</h3><a href="mailto:sales@anantamachinery.com">sales@anantamachinery.com</a></div></div>
+          <div class="card info-item"><div class="feature-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><h3>Working hours</h3>
+            <div class="hours"><span>Mon – Fri</span><span>09:00 AM – 06:00 PM</span><span>Saturday</span><span>10:00 AM – 04:00 PM</span><span>Sunday</span><span>Closed</span></div></div></div>
+          <a class="btn btn--green" href="https://wa.me/919999669976?text=Hi%20Ananta%20Machinery%2C%20I%27d%20like%20to%20know%20more%20about%20your%20machines." target="_blank" rel="noopener" style="justify-content:center"><svg class="icon icon--fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg> Chat on WhatsApp</a>
         </div>
-    </nav>
 
-    <!-- Header Section -->
-    <header class="header">
-        <div class="header-content">
-            <h1 class="header-title">Contact Us</h1>
-            <p class="header-subtitle">We'd love to hear from you. Get in touch with our team today.</p>
+        <div class="card form-card" data-reveal="right">
+          <h2 class="h-md" style="font-size:1.6rem">Send us a message</h2>
+          <p style="color:var(--muted)">Fill out the form and we'll get back to you as soon as possible.</p>
+          <form id="contact-form" action="https://formspree.io/f/xgoyaabk" method="POST" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullname">Full name <span aria-hidden="true">*</span></label>
+                <input class="input" id="fullname" name="fullname" type="text" autocomplete="name" required placeholder="Your name" aria-describedby="fullname-error">
+                <span class="field-error" id="fullname-error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email address <span aria-hidden="true">*</span></label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" aria-describedby="email-error">
+                <span class="field-error" id="email-error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="phone">Phone number</label>
+                <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" pattern="[+]?[0-9 ]{7,20}" title="Please enter a valid phone number." aria-describedby="phone-error">
+                <span class="field-error" id="phone-error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="subject">Subject <span aria-hidden="true">*</span></label>
+                <select class="input" id="subject" name="subject" required aria-describedby="subject-error">
+                  <option value="">Select a subject</option><option value="General Inquiry">General Inquiry</option><option value="Product Information">Product Information</option><option value="Quotation Request">Quotation Request</option><option value="Technical Support">Technical Support</option><option value="Feedback">Feedback</option><option value="Other">Other</option>
+                </select>
+                <span class="field-error" id="subject-error" aria-live="polite"></span>
+              </div>
+              <div class="field field--full">
+                <label for="message">Message <span aria-hidden="true">*</span></label>
+                <textarea class="input" id="message" name="message" rows="6" required placeholder="Tell us about your waste type, daily volume and location…" aria-describedby="message-error"></textarea>
+                <span class="field-error" id="message-error" aria-live="polite"></span>
+              </div>
+            </div>
+            <input type="hidden" name="_subject" value="New enquiry from the Ananta Machinery website">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+            <div class="form-foot">
+              <small>We respect your privacy. Your details stay confidential.</small>
+              <button class="btn" type="submit">Send message <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+            </div>
+            <p class="form-status" role="alert" hidden></p>
+          </form>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <!-- Main Content -->
-    <main class="container">
-        <!-- Contact Section -->
-        <section class="contact-section">
-            <div class="contact-wrapper">
-                <!-- Left Column: Contact Information -->
-                <div class="contact-info-column">
-                    <div class="info-card">
-                        <h2 class="info-title">Get In Touch</h2>
-                        <p class="info-description">We're here to help and answer any question you might have.</p>
-
-                        <!-- Address -->
-                        <div class="info-item">
-                            <div class="info-icon">
-                                <i class="fas fa-map-marker-alt"></i>
-                            </div>
-                            <div class="info-content">
-                                <h3>Address</h3>
-                                <p>G-17, Ground floor, Vishwakarma Colony<br>New Delhi- 110044</p>
-                            </div>
-                        </div>
-
-                        <!-- Phone -->
-                        <div class="info-item">
-                            <div class="info-icon">
-                                <i class="fas fa-phone"></i>
-                            </div>
-                            <div class="info-content">
-                                <h3>Phone</h3>
-                                <a href="tel:9999669976">9999669976</a><br>
-                                <a href="tel:9711198312">9711198312</a>
-                            </div>
-                        </div>
-
-                        <!-- Email -->
-                        <div class="info-item">
-                            <div class="info-icon">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <div class="info-content">
-                                <h3>Email</h3>
-                                <a href="mailto:sales@anantamachinery.com">sales@anantamachinery.com</a>
-                            </div>
-                        </div>
-
-                        <!-- Working Hours -->
-                        <div class="info-item">
-                            <div class="info-icon">
-                                <i class="fas fa-clock"></i>
-                            </div>
-                            <div class="info-content">
-                                <h3>Working Hours</h3>
-                                <p>Monday - Friday: 09:00 AM - 06:00 PM<br>Saturday: 10:00 AM - 04:00 PM<br>Sunday: Closed</p>
-                            </div>
-                        </div>
-
-                        <!-- Social Media -->
-                        <div class="social-media">
-                            <h3>Follow Us</h3>
-                            <div class="social-icons">
-                                <a href="#" class="social-icon linkedin" title="LinkedIn">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                                <a href="#" class="social-icon twitter" title="Twitter">
-                                    <i class="fab fa-twitter"></i>
-                                </a>
-                                <a href="#" class="social-icon instagram" title="Instagram">
-                                    <i class="fab fa-instagram"></i>
-                                </a>
-                                <a href="#" class="social-icon facebook" title="Facebook">
-                                    <i class="fab fa-facebook-f"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Contact Form -->
-                <div class="contact-form-column">
-                    <div class="form-card">
-                        <h2 class="form-title">Send us a Message</h2>
-                        <p class="form-description">Fill out the form below and we'll get back to you as soon as possible.</p>
-
-                        <form class="contact-form" action="https://formspree.io/f/xgoyaabk" method="POST">
-                            <!-- Full Name -->
-                            <div class="form-group">
-                                <label for="fullname" class="form-label">Full Name <span class="required">*</span></label>
-                                <input type="text" id="fullname" name="fullname" class="form-input" placeholder="John Doe" required>
-                                <span class="form-error" id="fullname-error"></span>
-                            </div>
-
-                            <!-- Email -->
-                            <div class="form-group">
-                                <label for="email" class="form-label">Email Address <span class="required">*</span></label>
-                                <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required>
-                                <span class="form-error" id="email-error"></span>
-                            </div>
-
-                            <!-- Phone -->
-                            <div class="form-group">
-                                <label for="phone" class="form-label">Phone Number</label>
-                                <input type="tel" id="phone" name="phone" class="form-input" placeholder="+91 XXXXX XXXXX">
-                            </div>
-
-                            <!-- Subject Dropdown -->
-                            <div class="form-group">
-                                <label for="subject" class="form-label">Subject <span class="required">*</span></label>
-                                <select id="subject" name="subject" class="form-input form-select" required>
-                                    <option value="">Select a subject</option>
-                                    <option value="general-inquiry">General Inquiry</option>
-                                    <option value="product-information">Product Information</option>
-                                    <option value="quotation-request">Quotation Request</option>
-                                    <option value="technical-support">Technical Support</option>
-                                    <option value="feedback">Feedback</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-
-                            <!-- Message -->
-                            <div class="form-group">
-                                <label for="message" class="form-label">Message <span class="required">*</span></label>
-                                <textarea id="message" name="message" class="form-input form-textarea" rows="6" placeholder="Your message here..." required></textarea>
-                                <span class="form-error" id="message-error"></span>
-                            </div>
-
-                            <!-- Hidden Fields for Formspree -->
-                            <input type="hidden" name="_subject" value="New Contact Form Submission from Ananta Machinery">
-                            <input type="hidden" name="_next" value="submit.html">
-
-                            <!-- Submit Button -->
-                            <button type="submit" class="submit-button">
-                                <span class="button-text">Send Message</span>
-                                <i class="fas fa-paper-plane"></i>
-                            </button>
-                        </form>
-
-                        <p class="form-note">We respect your privacy. Your information will be kept confidential.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Map Section -->
-        <section class="map-section">
-            <div class="map-container">
-                <h2 class="map-title">Our Location</h2>
-                <p class="map-subtitle">Visit us at our office location</p>
-                <div class="map-wrapper">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3506.3978840379723!2d77.28432417549588!3d28.49767447573861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDI5JzUxLjYiTiA3N8KwMTcnMTIuOCJF!5e0!3m2!1sen!2sin!4v1739257339440!5m2!1sen!2sin" 
-                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; 2024 Ananta Machinery. All rights reserved.</p>
-            <div class="footer-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-                <a href="#">Sitemap</a>
-            </div>
+    <section class="section section--white section--tight">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Find us</p>
+          <h2 class="h-lg">Visit our office</h2>
+          <p class="lead">G-17, Ground Floor, Vishwakarma Colony, New Delhi – 110044</p>
         </div>
-    </footer>
+        <div class="map-frame" data-reveal="zoom">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3506.3978840379723!2d77.28432417549588!3d28.49767447573861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDI5JzUxLjYiTiA3N8KwMTcnMTIuOCJF!5e0!3m2!1sen!2sin!4v1739257339440!5m2!1sen!2sin" title="Map showing the Ananta Machinery office in New Delhi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-    <script>
-        // Mobile Menu Toggle
-        document.addEventListener('DOMContentLoaded', function() {
-            const hamburger = document.querySelector('.hamburger');
-            const navMenu = document.querySelector('.nav-menu');
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Ananta Machinery home">
+            <img src="assets/img/logo.webp" alt="" width="52" height="43" loading="lazy">
+            <span class="brand-text"><strong style="color:#fff">ANANTA MACHINERY</strong><span>Engineered for Excellence</span></span>
+          </a>
+          <p>Eco-friendly waste recycling machines, designed and installed across India and abroad. One step towards waste to wealth.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="clients.html">Clients</a></li>
+            <li><a href="form.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Machines</h3>
+          <ul>
+            <li><a href="products.html#compost">Organic Waste Composter</a></li>
+            <li><a href="products.html#incinerator">Sanitary Napkin Incinerator</a></li>
+            <li><a href="products.html#vending">Sanitary Napkin Vending</a></li>
+            <li><a href="products.html#paper">Waste Paper Recycling</a></li>
+            <li><a href="products.html#egg-tray">Egg Tray Making</a></li>
+            <li><a href="products.html#wood-chipper">Wood Chipper</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Get in touch</h3>
+          <ul class="footer-contact">
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><a href="tel:+919999669976">+91 99996 69976</a><br><a href="tel:+919711198312">+91 97111 98312</a></span></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:sales@anantamachinery.com">sales@anantamachinery.com</a></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>G-17, Ground Floor, Vishwakarma Colony, New Delhi – 110044</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Ananta Machinery. All rights reserved.</span>
+        <span>One Step Towards Waste To Wealth</span>
+      </div>
+    </div>
+  </footer>
 
-            if (hamburger) {
-                hamburger.addEventListener('click', function() {
-                    navMenu.classList.toggle('active');
-                });
-            }
-
-            // Close menu when link is clicked
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(link => {
-                link.addEventListener('click', function() {
-                    navMenu.classList.remove('active');
-                });
-            });
-
-            // Form Validation
-            const contactForm = document.querySelector('.contact-form');
-            if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    
-                    if (validateForm()) {
-                        // Submit the form and redirect after 1 second
-                        setTimeout(function() {
-                            window.location.href = 'submit.html';
-                        }, 500);
-                        this.submit();
-                    }
-                });
-
-                // Real-time validation
-                const inputs = contactForm.querySelectorAll('input[required], textarea[required], select[required]');
-                inputs.forEach(input => {
-                    input.addEventListener('blur', function() {
-                        validateField(this);
-                    });
-
-                    input.addEventListener('focus', function() {
-                        clearError(this);
-                    });
-                });
-            }
-        });
-
-        // Validate individual form field
-        function validateField(field) {
-            let isValid = true;
-            let errorMessage = '';
-
-            switch(field.id) {
-                case 'fullname':
-                    if (field.value.trim() === '') {
-                        isValid = false;
-                        errorMessage = 'Full name is required';
-                    } else if (field.value.trim().length < 3) {
-                        isValid = false;
-                        errorMessage = 'Full name must be at least 3 characters';
-                    }
-                    break;
-
-                case 'email':
-                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                    if (field.value.trim() === '') {
-                        isValid = false;
-                        errorMessage = 'Email is required';
-                    } else if (!emailRegex.test(field.value.trim())) {
-                        isValid = false;
-                        errorMessage = 'Please enter a valid email address';
-                    }
-                    break;
-
-                case 'phone':
-                    const phoneRegex = /^[\d\s\-\+\(\)]{10,}$/;
-                    if (field.value && !phoneRegex.test(field.value)) {
-                        isValid = false;
-                        errorMessage = 'Please enter a valid phone number';
-                    }
-                    break;
-
-                case 'subject':
-                    if (field.value === '') {
-                        isValid = false;
-                        errorMessage = 'Please select a subject';
-                    }
-                    break;
-
-                case 'message':
-                    if (field.value.trim() === '') {
-                        isValid = false;
-                        errorMessage = 'Message is required';
-                    } else if (field.value.trim().length < 10) {
-                        isValid = false;
-                        errorMessage = 'Message must be at least 10 characters';
-                    }
-                    break;
-            }
-
-            if (!isValid) {
-                showError(field, errorMessage);
-            } else {
-                clearError(field);
-            }
-
-            return isValid;
-        }
-
-        // Validate entire form
-        function validateForm() {
-            const fullname = document.getElementById('fullname');
-            const email = document.getElementById('email');
-            const phone = document.getElementById('phone');
-            const subject = document.getElementById('subject');
-            const message = document.getElementById('message');
-
-            let isValid = true;
-
-            isValid &= validateField(fullname);
-            isValid &= validateField(email);
-            if (phone.value) isValid &= validateField(phone);
-            isValid &= validateField(subject);
-            isValid &= validateField(message);
-
-            return isValid;
-        }
-
-        // Show error message
-        function showError(field, message) {
-            const errorElement = document.getElementById(field.id + '-error');
-            
-            field.classList.add('error');
-            field.style.borderColor = '#e74c3c';
-
-            if (errorElement) {
-                errorElement.textContent = message;
-                errorElement.classList.add('show');
-            }
-        }
-
-        // Clear error message
-        function clearError(field) {
-            const errorElement = document.getElementById(field.id + '-error');
-            
-            field.classList.remove('error');
-            field.style.borderColor = '';
-
-            if (errorElement) {
-                errorElement.textContent = '';
-                errorElement.classList.remove('show');
-            }
-        }
-    </script>
+  <div class="fab-stack">
+    <button class="to-top" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg></button>
+    <a class="wa-fab" href="https://wa.me/919999669976?text=Hi%20Ananta%20Machinery%2C%20I%27d%20like%20to%20know%20more%20about%20your%20machines." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="icon icon--fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+  </div>
 </body>
 </html>
