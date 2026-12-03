@@ -1,0 +1,27 @@
+# Clean URLs: /form instead of /form.html, / instead of /index.html
+Options -MultiViews
+# Old asset folders (form/, about/ ...) share names with pages; don't let Apache
+# turn /form into /form/ before the rewrite below can serve form.html.
+DirectorySlash Off
+
+RewriteEngine On
+
+# Force https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# /index.html -> /
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^ / [L,R=301]
+
+# /page.html -> /page  (only for real browser requests, keeps query strings)
+RewriteCond %{THE_REQUEST} \s/+([^\s?]+)\.html[\s?] [NC]
+RewriteRule ^ /%1 [L,R=301]
+
+# /page/ -> /page when page.html exists
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+
+# /page -> serve page.html internally
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
